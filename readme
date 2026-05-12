@@ -1,0 +1,68 @@
+# 🛡️ AMALET SECURE AI v4 - High Performance
+
+**Système de détection de fraude hybride ultra-rapide (400 TPS ready)**
+Propulsé par FastAPI, PostgreSQL, et une architecture IA à trois couches (XGBoost, Isolation Forest, GNN).
+
+---
+
+## 🚀 Fonctionnalités Clés
+
+- **Analyse Multicouches (v5) :** Fusion de scores XGBoost (Patterns), Isolation Forest (Anomalies) et GNN (Réseaux).
+- **Temps Réel :** Diffusion des alertes via **WebSockets** instantanés.
+- **Sécurité Critique :** Anonymisation SHA-256 des données sensibles et authentification JWT via OAuth2.
+- **Haute Performance :** Entièrement asynchrone (`asyncio` + `asyncpg`) avec pool de connexions optimisé.
+- **Exports Business :** Génération de rapports PDF et Excel en un clic.
+
+---
+
+## 📂 Structure du Projet
+
+- `main.py` : Cœur de l'API et gestion des flux WebSockets.
+- `security.py` : Moteur d'IA hybride et logique de chiffrement.
+- `models.py` : Schémas de base de données SQL (PostgreSQL).
+- `schemas.py` : Validation des données entrantes/sortantes (Pydantic).
+- `database.py` : Configuration du moteur de base de données asynchrone.
+- `train_models.py` : Script d'entraînement et de persistance des modèles IA.
+
+---
+
+## 🛠️ Installation & Configuration
+
+### 1. Cloner le projet et installer les dépendances
+```bash
+git clone <url-du-repo>
+cd amalet-secure-ai
+pip install -r requirements.txt
+
+
+# Sécurité
+ADMIN_EMAIL=Amaletalan@gmail.com
+ADMIN_PASSWORD=ton_mot_de_passe_robuste
+SECRET_KEY=génère_une_clé_très_longue_ici
+
+# Base de données
+DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/amalet_db
+
+
+
+python train_models.py
+
+
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+Documentation API (Swagger) : http://localhost:8000/docs
+Point d'entrée WebSocket : ws://localhost:8000/ws
+
+
+ Architecture de l'IA Hybride
+Le moteur de décision analyze_risk_v5 pondère trois modèles différents :
+
+XGBoost (50%) : Détecte les patterns connus (ex: montants élevés + fréquence suspecte).
+
+Isolation Forest (30%) : Identifie les comportements aberrants par rapport à la moyenne globale.
+
+Graph Neural Network (20%) : Analyse les relations entre pays et utilisateurs pour détecter les fermes de fraude.
+
+📦 Maintenance & Scalabilité
+Base de données : Pense à exécuter VACUUM ANALYZE régulièrement sur PostgreSQL pour maintenir les index.
+Entraînement : Ré-exécute train_models.py périodiquement avec de vraies données de production pour affiner la détection.

@@ -1,0 +1,70 @@
+﻿services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: amalet-backend
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    environment:
+      - REDIS_URL=${REDIS_URL}
+      - DATABASE_URL=${DATABASE_URL}
+      - MODEL_PATH=${MODEL_PATH}
+    volumes:
+      - ./backend:/app
+      - ./models:/app/models   # volume pour les modèles IA
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: amalet-frontend
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    command: ["npm", "run", "dev", "--", "--host"]
+
+  db:
+    image: postgres:15-alpine
+    container_name: amalet-db
+    env_file:
+       - .env
+       - .env.docker
+
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: amalet-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  # ✅ Ajout Locust pour générer du trafic de test
+  locust:
+    image: locustio/locust
+    container_name: amalet-locust
+    volumes:
+      - ./locustfile.py:/mnt/locust/locustfile.py
+    ports:
+      - "8089:8089"   # UI Locust
+    depends_on:
+      - backend
+    command: -f /mnt/locust/locustfile.py --host http://backend:8000
+
+volumes:
+  postgres_data:
+  redis_data:

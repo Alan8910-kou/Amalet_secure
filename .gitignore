@@ -1,0 +1,57 @@
+# --- COEUR & PROPRIÉTÉ INTELLECTUELLE (ANTI-VOL) ---
+# On cache les modèles IA entraînés
+*.pkl
+*.pt
+*.h5
+*.joblib
+*.bst
+*.json
+!fraud_model_template.json
+
+# On cache la "recette" : les scripts d'entraînement
+backend/train_models.py
+training/train_models.py
+backend/ml/
+
+# --- SÉCURITÉ & TESTS D'ATTAQUE ---
+backend/generate_key.py
+backend/security/crypto.py
+ddos_test.py
+frontend/locustfile.py
+.env
+.env.local
+.env.docker
+backend/config.py
+*.log
+
+# --- BASES DE DONNÉES & RAPPORTS ---
+fraud.db
+*.sqlite
+*.db
+*.xlsx
+*.csv
+frontend/results_*.csv
+backend/rapport_amalet.xlsx
+
+# --- DÉPENDANCES & BUILDS ---
+node_modules/
+venv/
+.venv/
+__pycache__/
+dist/
+build/
+.next/
+
+# --- DOCUMENTS & SYSTÈME ---
+*.docx
+*.pdf
+"comande d'AMALET SECURE PRO.docx"
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- CACHES ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

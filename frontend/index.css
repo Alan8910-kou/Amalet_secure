@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Configuration globale du corps de l'application */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0f172a; /* amalet-dark */
+  color: #f1f5f9; /* amalet-text */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden; /* Évite le scroll horizontal parasite */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Force React à prendre toute la hauteur */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left; /* Dashboard aligné à gauche */
+}
+
+/* Scrollbar personnalisée (Look Dark) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.1); /* amalet-dark transparent */
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #1e293b; /* amalet-surface */
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #2563eb; /* amalet-blue */
+}
+
+/* Animation douce pour l'apparition des nouvelles transactions */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.transactions-item {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Effet de lueur sur le statut de connexion */
+.status-glow-green {
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.5); /* amalet-success */
+}
+.status-glow-red {
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); /* amalet-danger */
+}
+
+/* ✅ Correction : suppression du hack global sur Recharts */
+.recharts-responsive-container {
+  min-width: 0; /* garde la compatibilité mobile sans forcer flex */
+}
+
+/* ✅ Nouvelle classe utilitaire pour centrer un graphique si besoin */
+.chart-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Sélection de texte personnalisée */
+::selection {
+  background-color: #2563eb; /* amalet-blue */
+  color: white;
+}
+
+/* Animation shake pour feedback erreurs */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@layer utilities {
+  .animate-fadeIn { 
+    animation: fadeIn 2s ease-in forwards; 
+  } 
+  .animate-zoomIn {
+    animation: zoomIn 2s ease-out forwards; 
+  } 
+  .animate-slideUp {
+    animation: slideUp 2s ease-out forwards;
+  } 
+
+  @keyframes fadeIn { 
+    from { opacity: 0; } 
+    to { opacity: 1; }
+  } 
+  @keyframes zoomIn { 
+    from { transform: scale(0.8); opacity: 0; } 
+    to { transform: scale(1); opacity: 1; }
+  } 
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; } 
+    to { transform: translateY(0); opacity: 1; }
+  } 
+}
